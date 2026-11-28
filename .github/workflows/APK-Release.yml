@@ -128,7 +128,7 @@ jobs:
     - name: APK Release
       uses: softprops/action-gh-release@v3
       with:
-        token: ${{ secrets.DOWNSTREAM_GITHUB_TOKEN }}
+        # token: ${{ secrets.DOWNSTREAM_GITHUB_TOKEN }}
         tag_name: "apk-${{ github.sha }}"
         generate_release_notes: true
         draft: false
