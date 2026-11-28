@@ -53,22 +53,17 @@ jobs:
 
     - name: Build
       run: |
-
-        KS_OPTS="-DCPACK_APK_KEYSTORE=$(pwd)/ks.keystore -DCPACK_APK_KEYSTORE_PASSWORD=$(cat signing_key_password) -DCPACK_APK_KEY_ALIAS=default_key -DCPACK_APK_KEY_PASSWORD=$(cat signing_key_password)"
-        SUFFIX=".github.nightly"
-        APPNAME="WiVRn Nightly"
-
         cmake --preset android-${{ matrix.buildtype }} -B build \
           -DCMAKE_ANDROID_NDK=$ANDROID_NDK_LATEST_HOME \
           -DWIVRN_APK_VERSION_CODE=$VERSION_CODE \
-          -DWIVRN_APK_PACKAGE=org.meumeu.wivrn$SUFFIX \
+          -DWIVRN_APK_PACKAGE=org.meumeu.wivrn.github.nightly \
           -DWIVRN_CSS=images/wivrn-nightly.css \
-          -DWIVRN_APK_NAME="$APPNAME" \
+          -DWIVRN_APK_NAME="WiVRn Nightly" \
           -DWIVRN_COMPRESS_GLB=ON \
-          -DFETCHCONTENT_BASE_DIR=${{github.workspace}}/cmake-fetch \
-          -DCMAKE_C_COMPILER_LAUNCHER=ccache \
-          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
-          $KS_OPTS
+          -DCPACK_APK_KEYSTORE=$(pwd)/ks.keystore \
+          -DCPACK_APK_KEYSTORE_PASSWORD=$(cat signing_key_password) \
+          -DCPACK_APK_KEY_ALIAS=default_key \
+          -DCPACK_APK_KEY_PASSWORD=$(cat signing_key_password)
 
         ( cd build && ninja && cpack )
 
